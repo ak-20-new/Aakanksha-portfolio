@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akanksha's Digital Sketchbook</title>
+    <link rel="stylesheet" href="style.css">
+    <noscript>
+        <style>
+            .scroll-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .word {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .speech-bubble, .pinned-note, .bubble-5, .float-star {
+                opacity: 1 !important;
+            }
+            #loader-wrapper {
+                display: none !important;
+            }
+            body {
+                overflow: auto !important;
+            }
+            path {
+                stroke-dashoffset: 0 !important;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <!-- Hand-Drawn Sketchbook Loader -->
+    <div id="loader-wrapper">
+        <div class="loader-card wobbly hard-shadow">
+            <div class="loader-sketchbook-header">
+                <span class="pencil-doodle">✏️</span>
+                <h3 class="loader-title">Opening Sketchbook...</h3>
+            </div>
+            <div class="wobbly-progress-bar wobbly">
+                <div class="wobbly-progress-fill"></div>
+            </div>
+            <p class="loader-status font-kalam">Sharpening pencils... 🎨</p>
+        </div>
+    </div>
+
+    <!-- Global Doodle SVG Sprite Map -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="d-sparkle" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 C12 10, 2 12, 2 12 C10 12, 12 22, 12 22 C12 14, 22 12, 22 12 C14 12, 12 2, 12 2 Z"
+                fill="none" stroke="currentColor" />
+            <path d="M6 6 L8 8 M18 6 L16 8 M6 18 L8 16 M18 18 L16 16" stroke="var(--accent-yellow)" />
+        </symbol>
+        <symbol id="d-wave" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path
+                d="M12 14 L12 4 C12 2, 14 2, 14 4 L14 13 M14 13 L14 6 C14 4, 16 4, 16 6 L16 13 M16 13 L16 8 C16 6, 18 6, 18 8 L18 14 C18 18, 14 22, 10 22 C6 22, 4 18, 4 14 L4 10 C4 8, 6 8, 6 10 L6 16 M6 16 L12 14"
+                fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-down" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4 L12 20 M6 14 L12 20 L18 14" fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-rocket" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path
+                d="M12 2 C16 2, 20 6, 20 12 L22 18 L20 18 C18 20, 16 22, 12 22 C8 22, 6 20, 4 18 L2 18 L4 12 C4 6, 8 2, 12 2 Z"
+                fill="var(--accent-red)" opacity="0.2" />
+            <path
+                d="M12 2 C16 2, 20 6, 20 12 L22 18 L20 18 C18 20, 16 22, 12 22 C8 22, 6 20, 4 18 L2 18 L4 12 C4 6, 8 2, 12 2 Z M12 6 C10 6, 8 8, 8 10 M12 22 L10 24 M12 22 L14 24"
+                fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-folder" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 18 L2 6 C2 4, 4 4, 6 4 L10 6 L20 6 C22 6, 22 8, 22 10 L22 18 C22 20, 2 20, 2 18 Z"
+                fill="var(--accent-blue)" opacity="0.2" stroke="none" />
+            <path d="M2 18 L2 6 C2 4, 4 4, 6 4 L10 6 L20 6 C22 6, 22 8, 22 10 L22 18 C22 20, 2 20, 2 18 Z" fill="none"
+                stroke="currentColor" />
+        </symbol>
+        <symbol id="d-cursor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3 L16 21 L12 16 L20 18 L6 3 Z" fill="var(--accent-yellow)" opacity="0.4" stroke="none" />
+            <path d="M6 3 L16 21 L12 16 L20 18 Z" fill="none" stroke="currentColor" />
+            <path d="M12 16 L12 24" fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-bracket" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4 C4 4, 4 8, 4 12 C4 16, 4 20, 8 20 M16 4 C20 4, 20 8, 20 12 C20 16, 20 20, 16 20" fill="none"
+                stroke="currentColor" />
+            <path d="M10 8 L14 16 M14 8 L10 16" fill="none" stroke="var(--accent-red)" />
+        </symbol>
+        <symbol id="d-palette" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 C6 2, 2 6, 2 12 C2 18, 6 22, 12 22 C18 22, 22 18, 22 12 C22 6, 18 2, 12 2"
+                fill="var(--accent-yellow)" opacity="0.3" stroke="none" />
+            <path
+                d="M12 2 C6 2, 2 6, 2 12 C2 18, 6 22, 12 22 C15 22, 16 20, 16 18 C16 16, 15 14, 17 14 C19 14, 22 16, 22 12 C22 6, 18 2, 12 2 Z"
+                fill="none" stroke="currentColor" />
+            <circle cx="7" cy="10" r="1.5" fill="currentColor" stroke="none" />
+            <circle cx="11" cy="6" r="1.5" fill="currentColor" stroke="none" />
+            <circle cx="16" cy="8" r="1.5" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="d-laptop" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16 L20 16 L20 6 C20 4, 18 4, 16 4 L8 4 C6 4, 4 4, 4 6 Z" fill="var(--accent-note)" opacity="0.6"
+                stroke="none" />
+            <path d="M4 16 L20 16 L20 6 C20 4, 18 4, 16 4 L8 4 C6 4, 4 4, 4 6 Z M2 18 L22 18 L22 20 L2 20 Z" fill="none"
+                stroke="currentColor" />
+            <path d="M10 18 L14 18" fill="none" stroke="var(--accent-blue)" />
+        </symbol>
+        <symbol id="d-zap" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 L3 14 L11 14 L11 22 L21 10 L13 10 Z" fill="var(--accent-yellow)" />
+            <path d="M13 2 L3 14 L11 14 L11 22 L21 10 L13 10 Z" fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-pencil" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 4 L20 6 L8 18 L4 20 L6 16 Z" fill="var(--accent-red)" opacity="0.3" stroke="none" />
+            <path d="M18 4 L20 6 L8 18 L4 20 L6 16 Z" fill="none" stroke="currentColor" />
+            <path d="M14 8 L16 10 M8 18 L6 16" fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-plane" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2 L2 9 L10 13 M22 2 L14 22 L10 13 M22 2 L10 13 M10 13 L10 18 L12 15" fill="none"
+                stroke="currentColor" />
+        </symbol>
+        <symbol id="d-env" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path
+                d="M2 6 C2 4, 4 2, 6 2 L18 2 C20 2, 22 4, 22 6 L22 18 C22 20, 20 22, 18 22 L6 22 C4 22, 2 20, 2 18 Z M2 6 L12 14 L22 6"
+                fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-connect" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path
+                d="M4 4 L20 4 C22 4, 22 6, 22 8 L22 16 C22 18, 20 18, 18 18 L14 18 L10 22 L10 18 L4 18 C2 18, 2 16, 2 14 L2 8 C2 6, 2 4, 4 4 Z"
+                fill="var(--accent-note)" opacity="0.5" stroke="none" />
+            <path
+                d="M4 4 L20 4 C22 4, 22 6, 22 8 L22 16 C22 18, 20 18, 18 18 L14 18 L10 22 L10 18 L4 18 C2 18, 2 16, 2 14 L2 8 C2 6, 2 4, 4 4 Z"
+                fill="none" stroke="currentColor" />
+            <circle cx="8" cy="11" r="1.5" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="11" r="1.5" fill="currentColor" stroke="none" />
+            <circle cx="16" cy="11" r="1.5" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="d-sent" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12 L10 18 L20 6" fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-arrow-curved" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M 4 4 C 12 4, 20 12, 20 20 M 14 20 L 20 20 L 20 14" fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-heart" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path
+                d="M 12 21 C 12 21, 4 14, 4 8 C 4 5, 7 3, 10 3 C 11.5 3, 12 4, 12 4 C 12 4, 12.5 3, 14 3 C 17 3, 20 5, 20 8 C 20 14, 12 21, 12 21 Z"
+                fill="none" stroke="currentColor" />
+        </symbol>
+        <symbol id="d-underline" viewBox="0 0 100 20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+            preserveAspectRatio="none">
+            <path d="M 5 15 Q 30 5, 50 12 T 95 10" fill="none" stroke="currentColor" />
+        </symbol>
+    </svg>
+
+    <!-- Interactive Background Canvas -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Background Decor Doodles -->
+    <div class="bg-decor">
+        <svg class="decor-doodle decor-1" viewBox="0 0 100 100" fill="none" stroke="#1a1a1a" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10,90 Q40,40 90,10 M70,10 L90,10 L90,30" stroke-dasharray="150" stroke-dashoffset="150" />
+        </svg>
+        <div class="decor-doodle decor-2 text-dark">⭐</div>
+        <div class="decor-doodle decor-3 text-dark" style="opacity: 0.6; font-size: 26px;">✏️</div>
+        <div class="decor-doodle decor-4 text-dark" style="font-size: 20px; font-weight: bold; opacity: 0.6;">⟨/⟩</div>
+        <svg class="decor-doodle decor-5" viewBox="0 0 200 100" fill="none" stroke="#1a1a1a" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M10,10 Q100,80 190,50 M170,40 L190,50 L180,70" stroke-dasharray="250" stroke-dashoffset="250" />
+        </svg>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container tape-header hard-shadow">
+            <div class="header-tape"></div>
+            <a href="#" class="logo">
+                {akanksha.sketch}
+                <svg class="logo-underline" viewBox="0 0 100 10" preserveAspectRatio="none">
+                    <path d="M0,5 Q50,0 100,5" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </a>
+
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger-menu" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="hover-orange" onclick="closeMenu()">About</a></li>
+                <li><a href="#skills" class="hover-blue" onclick="closeMenu()">Skills</a></li>
+                <li><a href="#projects" class="hover-red" onclick="closeMenu()">Projects</a></li>
+                <li><a href="#contact" class="hover-yellow" onclick="closeMenu()">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PREMIUM HERO SECTION -->
+    <section class="hero" id="home" style="position: relative;">
+        <!-- Floating Speech Bubbles & Notes -->
+        <div class="speech-bubble bubble-1 wobbly hard-shadow anim-float font-kalam hover-wave">Hey there! <span
+                class="wave-emoji" style="display:inline-block; transform-origin: 70% 70%;">👋</span></div>
+        <div class="speech-bubble bubble-2 wobbly hard-shadow anim-float font-kalam" style="animation-delay: -2s;">
+            Turning ideas into impactful designs ✨</div>
+        <div class="speech-bubble bubble-4 wobbly hard-shadow anim-float font-kalam" style="animation-delay: -3s;">Let's
+            create something amazing!</div>
+        <!-- Animated Scroll Area -->
+        <div class="scroll-area-wrap">
+            <div class="bubble-5 font-patrick">Scroll down to see more <span style="display:inline-block;"
+                    class="scroll-bounce-emoji">👇</span></div>
+        </div>
+
+        <!-- Scattered Native Doodles -->
+        <svg class="decor-doodle hero-decor-1" viewBox="0 0 100 100" fill="none" stroke="#1a1a1a" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M10,90 Q40,40 90,10 M70,10 L90,10 L90,30" stroke-dasharray="1000" stroke-dashoffset="1000" />
+        </svg>
+        <span class="decor-doodle hero-decor-2 floating text-dark">✏️</span>
+        <span class="decor-doodle hero-decor-3 floating text-dark">⟨/⟩</span>
+        <span class="decor-doodle hero-decor-4 floating text-dark">✨</span>
+
+        <div class="container hero-container-rel">
+            <div class="hero-content">
+                <!-- Left Side Text -->
+                <div class="hero-text text-reveal-container doodle-interactive">
+                    <svg class="sys-doodle scroll-reveal"
+                        style="top:-30px; left:-30px; width:45px; height:45px; color:var(--accent-yellow);">
+                        <use href="#d-sparkle"></use>
+                    </svg>
+                    <h1 class="hero-heading">
+                        <div class="line-wrap"><span class="word ht-huge text-red"
+                                style="font-family: 'Space Grotesk', sans-serif;">AKANKSHA</span></div>
+                        <div class="line-wrap" style="margin-top: 15px;">
+                            <span class="word ht-medium" style="font-family: 'Space Grotesk', sans-serif;">I DESIGN
+                                EXPERIENCES</span>
+                        </div>
+                        <div class="line-wrap" style="margin-top: 5px;">
+                            <span class="word ht-medium" style="font-family: 'Space Grotesk', sans-serif;">THAT FEEL
+                            </span>
+                            <span class="word scribble-wrapper relative-word highlight-blue ht-large"
+                                style="font-family: 'Space Grotesk', sans-serif;">HUMAN
+                                <svg class="scribble-underline brush-stroke" viewBox="0 0 150 20"
+                                    preserveAspectRatio="none">
+                                    <path d="M 0 10 Q 50 25, 100 -5 T 150 15" fill="none" stroke="#60a5fa"
+                                        stroke-width="15" stroke-linecap="round" />
+                                </svg>
+                            </span>
+                        </div>
+                    </h1>
+
+                    <div class="hero-lead">
+                        <div class="line-wrap">
+                            <span class="word font-patrick text-orange" style="animation-delay: 0.8s; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">UI/UX Designer & Frontend Developer</span>
+                        </div>
+                        <div class="line-wrap" style="margin-top: 5px;">
+                            <span class="word font-patrick" style="animation-delay: 0.9s; font-size: 22px; color: var(--text-dark); max-width: 550px; line-height: 1.4;">I create modern, clean, and engaging digital experiences through design and code.</span>
+                        </div>
+                        <div class="line-wrap" style="margin-top: 5px;">
+                            <span class="word font-patrick" style="animation-delay: 1.0s; font-size: 18px; opacity: 0.75; font-style: italic;">Focused on UI/UX, frontend development, and creative digital experiences.</span>
+                        </div>
+                    </div>
+
+                    <div class="cta-buttons doodle-interactive">
+                        <svg class="sys-doodle scroll-reveal"
+                            style="position:absolute; bottom:-35px; left:80px; width:45px; height:45px; transform:rotate(-20deg); color:var(--text-dark);">
+                            <use href="#d-arrow-curved"></use>
+                        </svg>
+                        <a href="#projects" class="btn btn-primary cta-btn wobbly hard-shadow-btn hover-emoji-btn word"
+                            style="animation-delay: 1s;">View Projects <span class="btn-emoji">🚀</span></a>
+                        <a href="#contact" class="btn btn-secondary cta-btn wobbly hard-shadow-btn hover-emoji-btn word"
+                            style="animation-delay: 1.1s;">Contact Me <span class="btn-emoji">✉</span></a>
+                    </div>
+                </div>
+
+                <!-- Right Side Interactive Blob & Avatar -->
+                <div class="hero-visual scroll-reveal">
+                    <div class="avatar-interactive anim-float">
+
+                        <!-- The organic yellow blob acting as a strict container -->
+                        <div class="organic-blob">
+                            <!-- Avatar purely localized and contained inside -->
+                            <img src="Hey/hero.png" alt="3D Avatar" style="
+    width:85%;
+    height:85%;
+    object-fit:contain;
+    border-radius:50%;
+    filter: drop-shadow(0px 8px 15px rgba(0,0,0,0.25));
+    pointer-events:none;
+    z-index:2;
+  ">
+                        </div>
+
+                        <!-- Pinned Sticky Note -->
+                        <div class="pinned-note wobbly hard-shadow anim-float font-kalam">
+                            <div class="thumbtack" style="top:5px;left:50%;margin-left:-7px;"></div>
+                            Design • Create • Inspire
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Torn edge bottom -->
+        <svg class="torn-divide" viewBox="0 0 1000 30" preserveAspectRatio="none"
+            style="position: absolute; bottom: -5px; left: 0; width: 100%; height: 30px; fill: white; filter: drop-shadow(0 -3px 3px rgba(0,0,0,0.1)); z-index: 5;">
+            <polygon
+                points="0,30 0,10 50,20 100,5 150,25 200,8 250,22 300,5 350,28 400,10 450,20 500,5 550,25 600,8 650,22 700,5 750,28 800,10 850,20 900,5 950,25 1000,10 1000,30" />
+        </svg>
+    </section>
+
+    <div class="container">
+        <hr class="dashed-divider">
+    </div>
+
+    <!-- About Me Section -->
+    <section id="about" class="container scroll-reveal">
+        <div class="about-container">
+            <h2 class="text-center doodle-interactive" style="position: relative; display: inline-block; left: 50%; transform: translateX(-50%); margin-bottom: 40px;">
+                About Me
+                <svg class="sys-doodle scroll-reveal" style="position:absolute; top:-20px; right:-35px; width:35px; height:35px; color:var(--accent-red);">
+                    <use href="#d-pencil"></use>
+                </svg>
+                <svg class="sys-doodle scroll-reveal" style="position:absolute; bottom:-15px; left:0; width:100%; height:20px; color:var(--accent-blue);">
+                    <use href="#d-underline"></use>
+                </svg>
+            </h2>
+            
+            <div class="about-paper wobbly hard-shadow">
+                <div class="wall-tape tape-1" style="background: rgba(251, 146, 60, 0.4);"></div>
+                <p class="handwritten-intro" style="margin-bottom: 20px; font-size: 26px; line-height: 1.8;">
+                    I’m <strong>Akanksha Chauhan</strong>, a UI/UX designer and frontend developer passionate about building visually engaging and user-friendly digital experiences.
+                </p>
+                <p class="handwritten-intro" style="margin-bottom: 0; font-size: 26px; line-height: 1.8;">
+                    I enjoy combining modern UI design with frontend development to create websites that feel both aesthetic and functional.
+                </p>
+                
+                <!-- Design Philosophy Section -->
+                <div class="design-philosophy wobbly" style="border: var(--border-thin); background: var(--bg-color); padding: 20px; transform: rotate(-0.5deg);">
+                    <h4 style="font-size: 20px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-orange); margin-bottom: 8px;">Design Philosophy</h4>
+                    <p style="font-size: 24px; line-height: 1.5; font-family: 'Kalam', cursive; margin-bottom: 0;">
+                        "I believe good design should feel simple, intuitive, and visually meaningful."
+                    </p>
+                </div>
+                <span class="doodle doodle-star" style="bottom: 20px; right: 20px; color: var(--accent-yellow); opacity: 0.8;">⭐</span>
+            </div>
+            
+            <!-- Statistics / Numbers Section -->
+            <div class="stats-row scroll-reveal">
+                <div class="stat-item wobbly" style="background: var(--accent-yellow); border: var(--border-thick); box-shadow: var(--shadow-hard); padding: 15px 30px; text-align: center; transform: rotate(-1deg);">
+                    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: bold;">15+</div>
+                    <div style="font-size: 18px; font-family: 'Patrick Hand', cursive;">UI Concepts</div>
+                </div>
+                <div class="stat-item wobbly" style="background: var(--accent-blue); border: var(--border-thick); box-shadow: var(--shadow-hard); padding: 15px 30px; text-align: center; transform: rotate(1deg); color: white;">
+                    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: bold; color: white;">5+</div>
+                    <div style="font-size: 18px; font-family: 'Patrick Hand', cursive; color: white;">Responsive Projects</div>
+                </div>
+                <div class="stat-item wobbly" style="background: var(--accent-red); border: var(--border-thick); box-shadow: var(--shadow-hard); padding: 15px 30px; text-align: center; transform: rotate(-2deg); color: white;">
+                    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: bold; color: white; margin-top: 5px;">Frontend + UI/UX</div>
+                    <div style="font-size: 18px; font-family: 'Patrick Hand', cursive; color: white;">Integrated Skillset</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <hr class="dashed-divider">
+    </div>
+
+    <!-- What I Do Section -->
+    <section id="what-i-do" class="container scroll-reveal">
+        <h2 class="text-center doodle-interactive" style="position: relative; display: inline-block; left: 50%; transform: translateX(-50%); margin-bottom: 50px;">
+            What I Do
+            <svg class="sys-doodle scroll-reveal" style="position:absolute; top:-20px; right:-35px; width:35px; height:35px; color:var(--accent-yellow);">
+                <use href="#d-zap"></use>
+            </svg>
+            <svg class="sys-doodle scroll-reveal" style="position:absolute; bottom:-15px; left:0; width:100%; height:20px; color:var(--accent-red);">
+                <use href="#d-underline"></use>
+            </svg>
+        </h2>
+        
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card wobbly hard-shadow scroll-reveal" style="transform: rotate(-1deg);">
+                <div class="service-icon bg-pastel-blue">🎨</div>
+                <h3>UI/UX Design</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Creating user-centered interfaces that are visually appealing, intuitive, and easy to navigate.</p>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="service-card wobbly hard-shadow scroll-reveal" style="transform: rotate(1deg);">
+                <div class="service-icon bg-pastel-red">💻</div>
+                <h3>Frontend Development</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Translating designs into clean, semantic, and performant HTML, CSS, and JavaScript.</p>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="service-card wobbly hard-shadow scroll-reveal" style="transform: rotate(-2deg);">
+                <div class="service-icon bg-pastel-yellow">📱</div>
+                <h3>Responsive Websites</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Building layouts that adapt seamlessly to all screen sizes, from mobile phones to large desktops.</p>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="service-card wobbly hard-shadow scroll-reveal" style="transform: rotate(2deg);">
+                <div class="service-icon bg-pastel-blue">🚀</div>
+                <h3>Landing Page Design</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Crafting high-converting, modern single-page designs that convey brand value effectively.</p>
+            </div>
+            
+            <!-- Service 5 -->
+            <div class="service-card wobbly hard-shadow scroll-reveal" style="transform: rotate(-1deg);">
+                <div class="service-icon bg-pastel-red">⚡</div>
+                <h3>Interactive UI</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Implementing smooth animations, transitions, and micro-interactions for a tactile web experience.</p>
+            </div>
+            
+            <!-- Service 6 -->
+            <div class="service-card wobbly hard-shadow scroll-reveal" style="transform: rotate(1deg);">
+                <div class="service-icon bg-pastel-yellow">🤖</div>
+                <h3>Prompt Engineering</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Leveraging generative AI tools to accelerate development workflows and brainstorm creative solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <hr class="dashed-divider">
+    </div>
+
+    <!-- About + Skills Section -->
+    <section id="skills" class="container">
+        <div class="skills-container">
+            <h2 class="text-center doodle-interactive"
+                style="position: relative; display: inline-block; left: 50%; transform: translateX(-50%); margin-bottom: 30px;">
+                TOOLKIT
+                <svg class="sys-doodle scroll-reveal"
+                    style="position:absolute; top:-15px; right:-35px; width:35px; height:35px; color:var(--accent-yellow);">
+                    <use href="#d-sparkle"></use>
+                </svg>
+                <svg class="sys-doodle scroll-reveal"
+                    style="position:absolute; bottom:-15px; left:0; width:100%; height:20px; color:var(--accent-blue);">
+                    <use href="#d-underline"></use>
+                </svg>
+            </h2>
+            <p class="handwritten-intro text-center scroll-reveal">
+                I'm a passionate creative developer who loves turning messy ideas into delightful digital experiences. I
+                specialize in bridging the gap between artistic design and flawless code, making sure everything I build
+                has personality and polish. Here's a look at my toolkit:
+            </p>
+
+            <div class="skills-rope-wrapper">
+                <svg class="skills-rope" viewBox="0 0 1000 80" preserveAspectRatio="none">
+                    <path d="M 0 10 Q 500 70, 1000 10" fill="none" stroke="#c4a484" stroke-width="6"
+                        stroke-linecap="round" />
+                </svg>
+
+                <div class="skills-grid hanging doodle-interactive">
+                    <svg class="sys-doodle scroll-reveal"
+                        style="position:absolute; top:30%; left:30%; width:35px; height:35px; transform:rotate(15deg); color:var(--accent-red); z-index:0;">
+                        <use href="#d-wave"></use>
+                    </svg>
+                    <!-- Card 1 -->
+                    <div class="scroll-reveal" style="margin-top: 5px;">
+                        <div class="skill-card-container pendulum-1">
+                            <div class="cloth-pin wobbly"></div>
+                            <div class="skill-card wobbly hard-shadow">
+                                <div class="skill-icon-container bg-pastel-blue wobbly">🎨</div>
+                                <h3>Design</h3>
+                                <ul class="skill-list">
+                                    <li>Figma</li>
+                                    <li>Framer</li>
+                                    <li>Wordpress</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="scroll-reveal" style="margin-top: 25px;">
+                        <div class="skill-card-container pendulum-2">
+                            <div class="cloth-pin wobbly"></div>
+                            <div class="skill-card wobbly hard-shadow">
+                                <div class="skill-icon-container bg-pastel-red wobbly">⚡</div>
+                                <h3>Development</h3>
+                                <ul class="skill-list">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="scroll-reveal" style="margin-top: 15px;">
+                        <div class="skill-card-container pendulum-3">
+                            <div class="cloth-pin wobbly"></div>
+                            <div class="skill-card wobbly hard-shadow">
+                                <div class="skill-icon-container bg-pastel-yellow wobbly">🤖</div>
+                                <h3>AI Tools</h3>
+                                <ul class="skill-list">
+                                    <li>Flow</li>
+                                    <li>Claude</li>
+                                    <li>Antigravity</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <hr class="dashed-divider">
+    </div>
+
+    <!-- Why Hire Me Section -->
+    <section id="why-hire" class="container scroll-reveal">
+        <h2 class="text-center doodle-interactive" style="position: relative; display: inline-block; left: 50%; transform: translateX(-50%); margin-bottom: 50px;">
+            Why Hire Me?
+            <svg class="sys-doodle scroll-reveal" style="position:absolute; top:-15px; right:-35px; width:35px; height:35px; color:var(--accent-yellow);">
+                <use href="#d-sparkle"></use>
+            </svg>
+            <svg class="sys-doodle scroll-reveal" style="position:absolute; bottom:-15px; left:0; width:100%; height:20px; color:var(--accent-blue);">
+                <use href="#d-underline"></use>
+            </svg>
+        </h2>
+        
+        <div class="hire-grid">
+            <!-- Reason 1 -->
+            <div class="hire-card wobbly hard-shadow scroll-reveal" style="transform: rotate(1deg);">
+                <div class="hire-icon">🎯</div>
+                <h3>Modern UI Sense</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">A sharp eye for clean typography, balanced spacing, and contemporary digital design trends.</p>
+            </div>
+            
+            <!-- Reason 2 -->
+            <div class="hire-card wobbly hard-shadow scroll-reveal" style="transform: rotate(-1deg);">
+                <div class="hire-icon">🤝</div>
+                <h3>Frontend + Design</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Bridging the gap between creative concepts and clean, production-ready frontend code.</p>
+            </div>
+            
+            <!-- Reason 3 -->
+            <div class="hire-card wobbly hard-shadow scroll-reveal" style="transform: rotate(2deg);">
+                <div class="hire-icon">💡</div>
+                <h3>Creative Thinking</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Finding unique and engaging solutions to user experience and design challenges.</p>
+            </div>
+            
+            <!-- Reason 4 -->
+            <div class="hire-card wobbly hard-shadow scroll-reveal" style="transform: rotate(-2deg);">
+                <div class="hire-icon">🔍</div>
+                <h3>Detail-Oriented & Fast Learner</h3>
+                <p style="font-size: 18px; margin-bottom: 0; opacity: 0.85;">Focused on pixel-perfect execution, smooth usability, and quickly adapting to modern tools, workflows, and technologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <hr class="dashed-divider">
+    </div>
+
+    <!-- Pinned Sketch Pages Section -->
+    <section id="projects" class="container">
+        <h2 class="text-center doodle-interactive"
+            style="margin-bottom: 60px; position:relative; display:inline-block; left:50%; transform:translateX(-50%);">
+            Pinned Sketch Pages
+            <svg class="sys-doodle scroll-reveal"
+                style="position:absolute; top:-25px; left:-45px; width:45px; height:45px; color:var(--accent-blue);">
+                <use href="#d-folder"></use>
+            </svg>
+            <svg class="sys-doodle scroll-reveal"
+                style="position:absolute; bottom:-15px; left:10%; width:80%; height:20px; color:var(--accent-red);">
+                <use href="#d-underline"></use>
+            </svg>
+        </h2>
+
+        <div class="pinned-projects-wall">
+            <!-- Project 1 -->
+            <div class="pinned-card card-yellow wobbly hard-shadow scroll-reveal p-1"
+                onclick="window.open('https://www.figma.com/design/ZAq9wjEAoYhfulGee6GSP5/App-Redesign', '_blank')">
+                <div class="brutal-tag">Featured</div>
+                <div class="wall-tape tape-1"></div>
+                <div class="pinned-content" style="width: 100%;">
+                    <h3>Figma App Redesigns</h3>
+                    <svg class="scribble-underline" viewBox="0 0 150 20" preserveAspectRatio="none">
+                        <path d="M 5 15 Q 50 5, 100 15 T 145 10" fill="none" stroke="#fb923c" stroke-width="4"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p style="margin-top: 10px; font-weight: bold; line-height: 1.3;">Redesigned popular app interfaces in Figma focusing on usability and modern UI.</p>
+                    <div style="font-size: 16px; margin-top: 12px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4;">
+                        <div><strong>Goal:</strong> Improve user flow, accessibility, and modern aesthetics.</div>
+                        <div><strong>My Role:</strong> UI/UX Designer</div>
+                        <div><strong>Design Focus:</strong> Intuitive navigation, high-fidelity wireframes, and responsive layouts.</div>
+                    </div>
+                    <div class="tech-stack-wall" style="margin-top: 15px;">
+                        <span>Figma</span>
+                        <span>UI/UX Design</span>
+                        <span>Prototyping</span>
+                    </div>
+                    <div class="project-btn-wrap">
+                        <span class="btn btn-primary wobbly hard-shadow-btn project-btn">View Project &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="pinned-card card-blue wobbly hard-shadow scroll-reveal p-2"
+                onclick="window.open('https://www.figma.com/design/YxEFoi7gN3EfTnXET2mPUZ/Parallex-effect', '_blank')">
+                <div class="brutal-tag"
+                    style="background-color: var(--accent-yellow); color: #000; right: auto; left: -15px; transform: rotate(-5deg);">
+                    New</div>
+                <div class="wall-tape tape-2"></div>
+                <div class="pinned-content" style="width: 100%;">
+                    <h3>Interactive Parallax Website</h3>
+                    <p style="margin-top: 10px; font-weight: bold; line-height: 1.3;">A website with smooth scrolling, depth effects, and engaging animations.</p>
+                    <div style="font-size: 16px; margin-top: 12px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4;">
+                        <div><strong>Goal:</strong> Create an immersive storytelling experience with depth.</div>
+                        <div><strong>My Role:</strong> UI Designer & Frontend Developer</div>
+                        <div><strong>Design Focus:</strong> Layered typography, smooth easing transitions, and CSS animation.</div>
+                    </div>
+                    <div class="tech-stack-wall" style="margin-top: 15px;">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Figma</span>
+                    </div>
+                    <div class="project-btn-wrap">
+                        <span class="btn btn-primary wobbly hard-shadow-btn project-btn">View Project &rarr;</span>
+                    </div>
+                    <span class="doodle doodle-star">⭐</span>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="pinned-card card-pink wobbly hard-shadow scroll-reveal p-3"
+                onclick="window.open('https://www.figma.com/design/dTryt0SzhdvkfVxCIX9QPG/More-Projects', '_blank')">
+                <div class="brutal-tag" style="background-color: var(--accent-blue);">Project</div>
+                <div class="wall-tape tape-3"></div>
+                <div class="pinned-content" style="width: 100%;">
+                    <h3>UI Explorations & Concepts</h3>
+                    <p style="margin-top: 10px; font-weight: bold; line-height: 1.3;">A collection of creative UI experiments and design ideas built in Figma.</p>
+                    <div style="font-size: 16px; margin-top: 12px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4;">
+                        <div><strong>Goal:</strong> Explore cutting-edge UI trends and interactive components.</div>
+                        <div><strong>My Role:</strong> UI Designer</div>
+                        <div><strong>Design Focus:</strong> Glassmorphism, bold neo-brutalist styling, and custom UI kits.</div>
+                    </div>
+                    <div class="tech-stack-wall" style="margin-top: 15px;">
+                        <span>Figma</span>
+                        <span>UI Design</span>
+                        <span>Wireframing</span>
+                    </div>
+                    <div class="project-btn-wrap">
+                        <span class="btn btn-primary wobbly hard-shadow-btn project-btn">View Project &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="pinned-card card-offwhite wobbly hard-shadow scroll-reveal p-4"
+                onclick="window.open('https://ak-20-new.github.io/Brand-Web-Page/', '_blank')">
+                <div class="brutal-tag"
+                    style="background-color: var(--accent-orange); right: auto; left: -10px; transform: rotate(3deg);">
+                    Hot</div>
+                <div class="wall-tape tape-4"></div>
+                <div class="pinned-content" style="width: 100%;">
+                    <h3>AI-Powered Websites</h3>
+                    <svg class="scribble-underline" viewBox="0 0 150 20" preserveAspectRatio="none">
+                        <path d="M 5 15 Q 50 10, 100 5 T 145 15" fill="none" stroke="#60a5fa" stroke-width="4"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p style="margin-top: 10px; font-weight: bold; line-height: 1.3;">Websites built using AI tools like ChatGPT, Gemini, and Antigravity.</p>
+                    <div style="font-size: 16px; margin-top: 12px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4;">
+                        <div><strong>Goal:</strong> Accelerate design-to-code pipelines using advanced prompting.</div>
+                        <div><strong>My Role:</strong> Frontend Developer & Prompt Engineer</div>
+                        <div><strong>Design Focus:</strong> Structured content flow, clean CSS styling, and responsive layout.</div>
+                    </div>
+                    <div class="tech-stack-wall" style="margin-top: 15px;">
+                        <span>Figma</span>
+                        <span>AI Tools</span>
+                        <span>Prompt Engineering</span>
+                        <span>Web Development</span>
+                    </div>
+                    <div class="project-btn-wrap">
+                        <span class="btn btn-primary wobbly hard-shadow-btn project-btn">View Project &rarr;</span>
+                    </div>
+                    <span class="doodle doodle-arrow">↪️</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Envelope Contact Section -->
+    <section id="contact" class="envelope-section scroll-reveal">
+        <h2 class="text-center doodle-interactive"
+            style="margin-bottom: 50px; position:relative; display:inline-block; max-width: 90%; line-height: 1.3;">
+            Let’s Build Something Amazing Together
+            <svg class="sys-doodle scroll-reveal"
+                style="position:absolute; top:-15px; right:-40px; width:35px; height:35px; color:var(--accent-red);">
+                <use href="#d-heart"></use>
+            </svg>
+        </h2>
+
+        <div class="contact-interaction-area">
+            <div class="envelope-wrapper wobbly hard-shadow" id="envelopeWrapper" onclick="openEnvelope()">
+                <!-- Base Back -->
+                <div class="envelope-base"></div>
+
+                <!-- Envelope Inner Pocket shadow -->
+                <div class="envelope-pocket"></div>
+
+                <!-- Letter Inside -->
+                <div class="envelope-letter wobbly doodle-interactive">
+                    <h3 style="font-size: 20px; margin-top: 5px; line-height: 1.3;">Open for internships, freelance gigs, and collaborations!</h3>
+                    <p style="font-size: 16px; margin-top: 8px; opacity: 0.9; font-family: 'Patrick Hand', cursive; line-height: 1.4;">
+                        Whether you have a project idea, want to talk design, or want to discuss a role, my inbox is always open. Let's make it real!
+                    </p>
+                    <ul style="list-style: none; margin-top: 10px; font-size: 15px;">
+                        <li><strong style="color:var(--text-dark);">Email:</strong> chauhanakanksha9784@gmail.com</li>
+                        <li><span class="reply-text">Usually replying within 24 hours ✨</span></li>
+                    </ul>
+                    <div class="text-center" style="margin-top: 15px; position: relative;">
+                        <svg class="sys-doodle scroll-reveal"
+                            style="position:absolute; top:-20px; left:20%; width:30px; height:30px; transform:rotate(80deg); color:var(--accent-blue);">
+                            <use href="#d-arrow-curved"></use>
+                        </svg>
+                        <button type="button" class="btn btn-primary wobbly hard-shadow-btn custom-cta"
+                            style="padding: 8px 15px; font-size: 16px;" onclick="openForm(event)">Drop a Message</button>
+                    </div>
+                </div>
+
+                <!-- Envelope Front Fold -->
+                <div class="envelope-front">
+                    <svg class="envelope-front-svg" viewBox="0 0 500 250" preserveAspectRatio="none">
+                        <!-- Left Triangle -->
+                        <polygon points="0,250 0,0 250,125" fill="#fdfaf6" stroke="#000" stroke-width="4"
+                            stroke-linejoin="round" />
+                        <!-- Right Triangle -->
+                        <polygon points="500,250 500,0 250,125" fill="#fdfaf6" stroke="#000" stroke-width="4"
+                            stroke-linejoin="round" />
+                        <!-- Bottom Triangle -->
+                        <polygon points="0,250 500,250 250,125" fill="#f5eedc" stroke="#000" stroke-width="4"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <!-- Wavy Postal Lines -->
+                    <svg class="postal-waves" viewBox="0 0 100 50" preserveAspectRatio="none">
+                        <path d="M 0 10 Q 12 0 25 10 T 50 10 T 75 10 T 100 10" fill="none" stroke="#000"
+                            stroke-width="3" />
+                        <path d="M 0 20 Q 12 10 25 20 T 50 20 T 75 20 T 100 20" fill="none" stroke="#000"
+                            stroke-width="3" />
+                        <path d="M 0 30 Q 12 20 25 30 T 50 30 T 75 30 T 100 30" fill="none" stroke="#000"
+                            stroke-width="3" />
+                    </svg>
+                    <!-- Small Stamp -->
+                    <div class="stamp wobbly"></div>
+                </div>
+
+                <!-- Top Flap -->
+                <div class="envelope-flap">
+                    <svg viewBox="0 0 500 150" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+                        <polygon points="0,0 500,0 250,150" fill="#fef9c3" stroke="#000" stroke-width="4"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <span class="doodle doodle-star floating"
+                    style="position: absolute; top: 10px; right: -20px; z-index: 10; font-size: 20px; transition: 0.15s; pointer-events: none; opacity: 0;"
+                    id="envSparkle">✨</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability Section -->
+    <section id="availability" class="container scroll-reveal" style="padding: 40px 20px 80px;">
+        <div class="availability-card wobbly hard-shadow doodle-interactive" style="transform: rotate(0.5deg);">
+            <div class="wall-tape tape-1" style="background: rgba(251, 146, 60, 0.4);"></div>
+            <div class="availability-content">
+                <span class="availability-badge"><span class="pulse-emoji">🟢</span> Active & Available</span>
+                <h3>Available for internships, freelance, and collaborative projects.</h3>
+                <p>Open to creative opportunities, UI/UX projects, and frontend collaborations.</p>
+            </div>
+            <span class="doodle doodle-star" style="bottom: 10px; right: 15px; color: var(--accent-yellow); font-size: 24px; position: absolute;">⭐</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="scroll-reveal">
+        <div class="footer-doodles">
+            <span class="f-doodle f-d1">⭐</span>
+            <span class="f-doodle f-d2">✒️</span>
+        </div>
+        <div class="container">
+
+            <p class="footer-note">Let’s build something meaningful together ✨</p>
+
+            <div class="footer-logo">{akanksha.sketch}</div>
+
+            <p class="footer-credits">Designed & Developed by Akanksha Chauhan</p>
+
+            <ul class="social-links">
+                <li>
+                    <a href="https://github.com/ak-20-new" target="_blank" rel="noopener noreferrer"
+                        class="social-item github-link">
+                        <span class="social-icon-wrapper">🐙</span> GitHub
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.linkedin.com/in/akanksha-chauhan-42171424b" target="_blank" rel="noopener noreferrer"
+                        class="social-item linkedin-link">
+                        <span class="social-icon-wrapper">🔗</span> LinkedIn
+                    </a>
+                </li>
+
+                <li>
+                    <a href="mailto:chauhanakanksha9784@gmail.com" class="social-item email-link">
+                        <span class="social-icon-wrapper">✉️</span> Email
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </footer>
+
+    <div class="expanded-form contact-container wobbly hard-shadow" id="expandedForm">
+        <div id="formContent">
+            <h2 class="text-center" style="margin-bottom: 20px;">Send me a note! ✉️</h2>
+            <form>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-control" placeholder="Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" placeholder="jane@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea class="form-control" placeholder="Hi Akanksha..."
+                        style="min-height:120px;"></textarea>
+                </div>
+                <button type="button" class="btn btn-submit wobbly hard-shadow-btn" style="margin-bottom: 10px;"
+                    onclick="submitForm()">Send Message</button>
+                <button type="button" class="btn btn-secondary wobbly hard-shadow-btn" style="width: 100%;"
+                    onclick="closeForm()">Cancel</button>
+            </form>
+        </div>
+        <div id="successMessage" style="display: none; text-align: center; padding: 40px 0;">
+            <h2 style="color: var(--accent-blue);">Message Sent ✔</h2>
+            <div class="stamp-icon" style="font-size: 60px; margin-top: 20px;">💌</div>
+            <button type="button" class="btn btn-secondary wobbly hard-shadow-btn" style="margin-top: 30px;"
+                onclick="closeForm()">Close</button>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeForm()"></div>
+
+    <script>
+        // Loader Progress & Fading Animation
+        let isLoaded = false;
+        let progressTimeout;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressFill = document.querySelector('.wobbly-progress-fill');
+            if (progressFill && !isLoaded) {
+                progressTimeout = setTimeout(() => {
+                    if (!isLoaded) {
+                        progressFill.style.width = '75%';
+                    }
+                }, 100);
+            }
+        });
+
+        window.addEventListener('load', () => {
+            isLoaded = true;
+            if (progressTimeout) clearTimeout(progressTimeout);
+            const progressFill = document.querySelector('.wobbly-progress-fill');
+            if (progressFill) {
+                progressFill.style.width = '100%';
+            }
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+            }, 1300);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Interactive Background Dot Network
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const gridSpacing = 32;
+        let mouseX = -1000;
+        let mouseY = -1000;
+        const interactionRadius = 120;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function drawNetwork() {
+            ctx.clearRect(0, 0, width, height);
+
+            let startCol = Math.floor((mouseX - interactionRadius) / gridSpacing);
+            let endCol = Math.ceil((mouseX + interactionRadius) / gridSpacing);
+            let startRow = Math.floor((mouseY - interactionRadius) / gridSpacing);
+            let endRow = Math.ceil((mouseY + interactionRadius) / gridSpacing);
+
+            let activePoints = [];
+
+            for (let c = startCol - 1; c <= endCol + 1; c++) {
+                for (let r = startRow - 1; r <= endRow + 1; r++) {
+                    let px = c * gridSpacing + 16;
+                    let py = r * gridSpacing + 16;
+
+                    let dx = mouseX - px;
+                    let dy = mouseY - py;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < interactionRadius) {
+                        let pull = (interactionRadius - dist) * 0.08;
+                        let ax = dist === 0 ? px : px + (dx / dist) * pull;
+                        let ay = dist === 0 ? py : py + (dy / dist) * pull;
+
+                        activePoints.push({ x: ax, y: ay, dist: dist, originalDist: dist });
+                    }
+                }
+            }
+
+            activePoints.sort((a, b) => a.dist - b.dist);
+            let pointsToConnect = activePoints.slice(0, 8); // Max 8 lines
+
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i < pointsToConnect.length; i++) {
+                let p1 = pointsToConnect[i];
+                let opacity = 1 - (p1.originalDist / interactionRadius);
+
+                // Active dot highlight overlaying background CSS dot
+                ctx.beginPath();
+                ctx.arc(p1.x, p1.y, 1.5, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(26, 26, 26, ${opacity * 0.4})`;
+                ctx.fill();
+
+                // Connecting line to cursor
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(mouseX, mouseY);
+                ctx.strokeStyle = `rgba(26, 26, 26, ${opacity * 0.15})`;
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(drawNetwork);
+        }
+
+        requestAnimationFrame(drawNetwork);
+
+        // Envelope Form Interaction
+        function openEnvelope() {
+            const area = document.querySelector('.contact-interaction-area');
+            const wrapper = document.getElementById('envelopeWrapper');
+            if (!wrapper.classList.contains('is-active')) {
+                wrapper.classList.add('is-active');
+                area.classList.add('is-active');
+            }
+        }
+
+        function openForm(e) {
+            e.stopPropagation(); // Prevent envelope click
+            const form = document.getElementById('expandedForm');
+            const backdrop = document.getElementById('modalBackdrop');
+
+            form.classList.add('active');
+            backdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForm() {
+            const area = document.querySelector('.contact-interaction-area');
+            const wrapper = document.getElementById('envelopeWrapper');
+            const form = document.getElementById('expandedForm');
+            const backdrop = document.getElementById('modalBackdrop');
+
+            form.classList.remove('active');
+            backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+
+            wrapper.classList.remove('is-active');
+            area.classList.remove('is-active');
+
+            // Reset success state after transition
+            setTimeout(() => {
+                document.getElementById('formContent').style.display = 'block';
+                document.getElementById('successMessage').style.display = 'none';
+                document.getElementById('successMessage').classList.remove('stamp-animate');
+            }, 500);
+        }
+
+        function submitForm() {
+            const btn = document.querySelector('.btn-submit');
+            btn.innerHTML = 'Sending...';
+            btn.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                document.getElementById('formContent').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+
+                requestAnimationFrame(() => {
+                    document.getElementById('successMessage').classList.add('stamp-animate');
+                });
+
+                btn.innerHTML = 'Send Message';
+                btn.style.pointerEvents = 'auto';
+            }, 800);
+        }
+
+        document.getElementById('envelopeWrapper').addEventListener('mouseenter', () => {
+            if (!document.getElementById('envelopeWrapper').classList.contains('is-active')) {
+                document.getElementById('envSparkle').style.opacity = '1';
+            }
+        });
+        document.getElementById('envelopeWrapper').addEventListener('mouseleave', () => {
+            document.getElementById('envSparkle').style.opacity = '0';
+        });
+
+        // Hero Avatar Interactive Tilt
+        const avatarInteractive = document.querySelector('.avatar-interactive');
+        if (avatarInteractive) {
+            window.addEventListener('mousemove', (e) => {
+                const rect = avatarInteractive.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                // Calculate percentage from center (-1 to 1)
+                const percentX = (e.clientX - centerX) / (window.innerWidth / 2);
+                const percentY = (e.clientY - centerY) / (window.innerHeight / 2);
+
+                // Max tilt angle
+                const maxTilt = 10;
+
+                // Tilt logic
+                avatarInteractive.style.transform = `perspective(1000px) rotateX(${percentY * -maxTilt}deg) rotateY(${percentX * maxTilt}deg) translateZ(10px)`;
+            });
+            // Reset when mouse leaves window
+            document.addEventListener('mouseleave', () => {
+                avatarInteractive.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)`;
+            });
+        }
+
+        // Hamburger Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.classList.toggle('active');
+            });
+        }
+
+        function closeMenu() {
+            if (navLinks && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                if (mobileMenuBtn) mobileMenuBtn.classList.remove('active');
+            }
+        }
+
+    </script>
+</body>
+
+</html>
